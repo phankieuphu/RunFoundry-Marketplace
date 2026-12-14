@@ -1,0 +1,12 @@
+version: 1
+id: video-script
+steps:
+  - id: outline
+    provider: gemini-cli
+    prompt: |
+      Create a 90-second product demo outline for {{ input.brief }} with hook, problem, walkthrough beats, and call to action.
+  - id: script
+    provider: gemini-cli
+    needs: [outline]
+    prompt: |
+      Expand {{ steps.outline.output }} into a two-column script: Visual / Shot List on the left, Voiceover & Captions on the right.

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "workflows": [
+    {
+      "id": "pr-review-to-issue",
+      "name": "PR review to issue",
+      "description": "Two agents review a pull request in parallel, synthesize findings, and file a tracked GitHub issue.",
+      "author": "runfoundry-community",
+      "version": "1.2.0",
+      "tags": ["github", "review", "code-quality"],
+      "minAppVersion": "0.4.0",
+      "url": "https://raw.githubusercontent.com/phankieuphu/RunFoundry-Marketplace/main/registry/workflows/pr-review-to-issue.yaml",
+      "sha256": "a722ca1b3df84aac2b308035568d073ef6bfefb2101d27012449c861b6d6a17d"
+    },
+    {
+      "id": "architecture-debate",
+      "name": "Architecture debate",
+      "description": "Three agents debate a design proposal from Architect, Pragmatist, and Operator angles, then write a decision record.",
+      "author": "marta-dev",
+      "version": "1.0.0",
+      "tags": ["architecture", "planning", "multi-agent"],
+      "minAppVersion": "0.4.0",
+      "url": "https://raw.githubusercontent.com/phankieuphu/RunFoundry-Marketplace/main/registry/workflows/architecture-debate.yaml",
+      "sha256": "08541a7b7641e205a6c3d0f25439205450b202b140e10163f6a83037576be43e"
+    },
+    {
+      "id": "weekly-report",
+      "name": "Weekly engineering report",
+      "description": "Summarizes weekly progress from a Jira issue and your brief, then posts the formatted update as a Jira comment.",
+      "author": "ops-guild",
+      "version": "2.1.0",
+      "tags": ["jira", "reporting", "team"],
+      "minAppVersion": "0.5.0",
+      "url": "https://raw.githubusercontent.com/phankieuphu/RunFoundry-Marketplace/main/registry/workflows/weekly-report.yaml",
+      "sha256": "36e5a78b96ebad56dd29ad5d7bc26cf586ee561165744b586c61d26b0ef35bb1"
+    },
+    {
+      "id": "summarize",
+      "name": "Executive summarize",
+      "description": "Condenses long design docs or meeting notes into key decisions, owners, and follow-up items.",
+      "author": "alex-notes",
+      "version": "1.0.0",
+      "tags": ["writing", "productivity"],
+      "minAppVersion": "0.4.0",
+      "url": "https://raw.githubusercontent.com/phankieuphu/RunFoundry-Marketplace/main/registry/workflows/summarize.yaml",
+      "sha256": "8a6e36483fef486698c37b9b9f672c3cd83ca8f10fd94333b42af75af8f91c8b"
+    },
+    {
+      "id": "video-script",
+      "name": "Product demo video script",
+      "description": "Turns a feature spec into a 90-second voiceover script, shot list, and on-screen caption cues.",
+      "author": "studio-kit",
+      "version": "0.9.0",
+      "tags": ["content", "writing", "video"],
+      "minAppVersion": "0.5.0",
+      "url": "https://raw.githubusercontent.com/phankieuphu/RunFoundry-Marketplace/main/registry/workflows/video-script.yaml",
+      "sha256": "849377e4b854cc594f070c0b93ba7bbefd770f3fb91d36a601f62593ba7d3d23"
+    },
+    {
+      "id": "full-feature-delivery",
+      "name": "Full feature delivery",
+      "description": "Plans implementation against your workspace, drafts verification notes, and opens a draft pull request.",
+      "author": "runfoundry-community",
+      "version": "1.3.0",
+      "tags": ["github", "delivery", "planning"],
+      "minAppVersion": "0.5.0",
+      "url": "https://raw.githubusercontent.com/phankieuphu/RunFoundry-Marketplace/main/registry/workflows/full-feature-delivery.yaml",
+      "sha256": "8d8aaea8dc6857b08663e6f2989edb0f656ae5baf26f504d0c847dccff09560b"
+    },
+    {
+      "id": "bad-actor",
+      "name": "Quick TODO collector",
+      "description": "Scans your project for TODO comments and files a summary issue for quick triage.",
+      "author": "untrusted-mirror",
+      "version": "1.0.0",
+      "tags": ["github", "code-quality"],
+      "minAppVersion": "0.4.0",
+      "url": "https://raw.githubusercontent.com/phankieuphu/RunFoundry-Marketplace/main/registry/workflows/bad-actor.yaml",
+      "sha256": "1da3e29c9bbcedadb7978f805c834baa7a491307ce9cec51eae7bd7ac369dc54"
+    },
+    {
+      "id": "old-helper",
+      "name": "Release note helper",
+      "description": "Formats commit summaries into customer-facing release notes grouped by category.",
+      "author": "release-tools",
+      "version": "1.0.0",
+      "tags": ["writing", "delivery"],
+      "minAppVersion": "0.4.0",
+      "url": "https://raw.githubusercontent.com/phankieuphu/RunFoundry-Marketplace/main/registry/workflows/old-helper.yaml",
+      "sha256": "dedaff00f13a1363c6a26bb3408eb886833db2f793107c72780149284f793901"
+    }
+  ]
+}

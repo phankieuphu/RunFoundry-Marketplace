@@ -1,0 +1,34 @@
+version: 1
+id: pr-review-to-issue
+steps:
+  - id: fetch-pr
+    provider: github
+    action: read_pull_request
+  - id: review-logic
+    provider: claude
+    needs: [fetch-pr]
+    timeout: 3m
+    prompt: |
+      Review the pull request diff in {{ steps.fetch-pr.output }} for correctness, edge cases, and API compatibility.
+      Check related files in the workspace for regressions.
+      Return a concise bullet list of findings with file paths and line numbers.
+  - id: review-security
+    provider: codex
+    needs: [fetch-pr]
+    timeout: 3m
+    prompt: |
+      Audit the pull request diff in {{ steps.fetch-pr.output }} for security issues, secret leaks, and unsafe input handling.
+      Inspect surrounding code in the workspace to verify trust boundaries.
+      List only concrete, actionable findings.
+  - id: file-issue
+    provider: github
+    action: create_issue
+    needs: [review-logic, review-security]
+    title: "PR Review Findings: {{ input.brief }}"
+    body: |
+      ## Logic Review
+      {{ steps.review-logic.output }}
+
+      ## Security Audit
+      {{ steps.review-security.output }}
+    labels: [review, triage]

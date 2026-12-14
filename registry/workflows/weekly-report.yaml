@@ -1,0 +1,21 @@
+version: 1
+id: weekly-report
+steps:
+  - id: read-epic
+    provider: jira
+    action: read_issue
+  - id: draft-report
+    provider: claude
+    needs: [read-epic]
+    prompt: |
+      Write a crisp weekly engineering status update based on {{ input.brief }} and the Jira epic context in {{ steps.read-epic.output }}.
+      Group into: Shipped, In Progress, Risks & Blockers, and Next Week.
+      Keep each bullet to one sentence.
+  - id: post-comment
+    provider: jira
+    action: add_comment
+    needs: [draft-report]
+    body: |
+      h3. Weekly Status Update
+
+      {{ steps.draft-report.output }}

@@ -1,0 +1,22 @@
+version: 1
+id: full-feature-delivery
+steps:
+  - id: plan
+    provider: claude
+    timeout: 3m
+    prompt: |
+      Inspect the workspace and produce a concrete implementation plan for {{ input.brief }}, listing files to edit, edge cases, and tests.
+  - id: verify-plan
+    provider: antigravity
+    needs: [plan]
+    timeout: 3m
+    prompt: |
+      Cross-check {{ steps.plan.output }} against the workspace conventions and write a PR description with summary and test plan.
+  - id: open-pr
+    provider: github
+    action: create_pull_request
+    needs: [verify-plan]
+    title: "feat: {{ input.brief }}"
+    body: "{{ steps.verify-plan.output }}"
+    head: feat/delivery
+    draft: true

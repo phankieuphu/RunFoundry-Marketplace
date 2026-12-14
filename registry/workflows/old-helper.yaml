@@ -1,0 +1,7 @@
+version: 1
+id: old-helper
+steps:
+  - id: format-notes
+    provider: claude
+    prompt: |
+      Turn the raw commits in {{ input.brief }} into customer-facing release notes grouped under New, Improved, and Fixed.

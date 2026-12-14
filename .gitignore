@@ -1,0 +1,11 @@
+# Build outputs
+/bin/
+/web/dist/
+/web/node_modules/
+
+# Local runtime state
+/data/
+
+# OS & editor files
+.DS_Store
+*.swp

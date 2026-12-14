@@ -1,0 +1,17 @@
+version: 1
+id: weekly-report
+steps:
+  - id: read-epic
+    provider: jira
+    action: read_issue
+  - id: scan-changelog
+    provider: codex
+    needs: [read-epic]
+    prompt: |
+      Scan CHANGELOG.md and recent git history notes in the workspace for highlights related to {{ input.brief }}.
+  - id: draft-report
+    provider: claude
+    needs: [scan-changelog]
+    prompt: |
+      Write a weekly engineering status update based on {{ input.brief }}, {{ steps.read-epic.output }}, and {{ steps.scan-changelog.output }}.
+      Group into: Shipped, In Progress, and Next Week.

@@ -1,0 +1,7 @@
+version: 1
+id: summarize
+steps:
+  - id: condense
+    provider: claude
+    prompt: |
+      Summarize {{ input.brief }} into three sections: TL;DR (2 sentences), Decisions Made, and Action Items with owners.

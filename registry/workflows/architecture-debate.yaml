@@ -1,0 +1,32 @@
+version: 1
+id: architecture-debate
+steps:
+  - id: architect
+    provider: claude
+    needs: []
+    prompt: |
+      You are the Architect. Given the proposal in {{ input.brief }}, outline the cleanest long-term design, data model, and failure modes.
+  - id: pragmatist
+    provider: codex
+    needs: []
+    prompt: |
+      You are the Pragmatist. Challenge unnecessary abstractions in {{ input.brief }} and propose the smallest shippable v1 slice.
+  - id: operator
+    provider: antigravity
+    needs: []
+    prompt: |
+      You are the Operator. Evaluate {{ input.brief }} for security, observability, rollback safety, and day-2 maintenance burden.
+  - id: decision-record
+    provider: claude
+    needs: [architect, pragmatist, operator]
+    prompt: |
+      Synthesize the three perspectives into a crisp ADR with Context, Decision, Tradeoffs, and Open Questions.
+
+      Architect:
+      {{ steps.architect.output }}
+
+      Pragmatist:
+      {{ steps.pragmatist.output }}
+
+      Operator:
+      {{ steps.operator.output }}

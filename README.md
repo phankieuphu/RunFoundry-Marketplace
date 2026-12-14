@@ -11,6 +11,10 @@ Standalone **Workflow Marketplace** backend (Go) + Web UI (Vue 3 + TypeScript) +
 - **Per-Run Dry-Run Writes**: `Allow writes` defaults to **off** on every run so GitHub/Jira write payloads are rendered and inspected before any live write.
 - **Static Registry Serving**: serves `/index.json` and `/workflows/*.yaml` directly so RunFoundry can point to this server as a marketplace index.
 
+## Docs
+
+- [Publishing & Sharing Plan](docs/publishing-plan.md) — how users share workflows from RunFoundry to this marketplace via PR validation and CI.
+
 ## Quick Start
 
 ### 1. Run tests

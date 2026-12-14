@@ -13,6 +13,7 @@ Standalone **Workflow Marketplace** backend (Go) + Web UI (Vue 3 + TypeScript) +
 
 ## Docs
 
+- [Install Flow](docs/install-flow.md) — how RunFoundry browses, verifies, installs, updates, quarantines, and runs workflows from this marketplace.
 - [Publishing & Sharing Plan](docs/publishing-plan.md) — how users share workflows from RunFoundry to this marketplace via PR validation and CI.
 
 ## Quick Start
